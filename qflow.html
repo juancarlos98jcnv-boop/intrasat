@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plantillas Q-FLOW</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Barra flotante */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(270deg, #ff6b6b, #f94d6a, #ff9a76, #ff6b6b);
+    background-size: 800% 800%;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 14px 0;
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    animation: slideDown 0.7s ease forwards, gradientShift 12s ease infinite;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-120px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.top-bar button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    background: #fff;
+    color: #f94d6a;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.top-bar button:hover {
+    transform: scale(1.15);
+    background: #ff4757;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+}
+
+.top-bar i {
+    margin-right: 8px;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    min-width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    border-radius: 15px;
+    padding: 10px;
+    z-index: 2000;
+}
+
+.dropdown-content button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 6px;
+    background: #f94d6a;
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+}
+
+.dropdown-content button:hover {
+    background: #ff6b6b;
+    transform: scale(1.05);
+}
+
+.dropdown.show .dropdown-content {
+    display: block;
+}
+
+/* Contenido principal */
+.content-box {
+    margin-top: 100px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.box {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    padding: 20px;
+    max-width: 700px;
+    width: 90%;
+}
+
+.box h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #f94d6a;
+    font-size: 20px;
+}
+
+.box textarea {
+    width: 100%;
+    height: 300px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 10px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.copy-btn { background: #2ecc71; color: #fff; }
+.copy-btn:hover { background: #27ae60; }
+.edit-btn { background: #e74c3c; color: #fff; }
+.edit-btn:hover { background: #c0392b; }
+</style>
+</head>
+<body>
+
+<!-- Barra flotante -->
+<div class="top-bar">
+  <div class="dropdown">
+    <button onclick="window.location.href='index.html'"><i class="fas fa-home"></i>Inicio</button>
+  </div>
+
+  <div class="dropdown">
+    <button onclick="toggleDropdown('qflow-dropdown')"><i class="fas fa-database"></i>Q-FLOW</button>
+    <div class="dropdown-content" id="qflow-dropdown">
+      <button onclick="selectQflow(`Activar DTH / IPTV WF\n\nBuenas compañeros, favor su apoyo en completar la siguiente orden manualmente ya que NO CAE A ETA\n\nDatos del cliente:\n\nNumero Orden ETA:\n\nNombre del cliente:\n\nNumero de cedula:\n\nNumero de orden venta:\n\nID Cliente:\n\nCOD. CLIENTE:\n\nSERIE ONT: N/A\n\nPLAN CONTRATADO:\n\nCANAL DE VENTA:\n\nEstado CRM: EN APROVISIONAMIENTO`)">Activar DTH / IPTV WF</button>
+
+      <button onclick="selectQflow(`MODIFICACION DE DATOS GENERALES\n\nNombre y Apellidos: \n\nNúmero de cédula: \n\nNúmero de teléfono: \n\nId del cliente: \n\nCódigo de Cliente: \n\nDato correcto: \n\nDato incorrecto: \n\nDetalle del requerimiento del cliente, por favor ser lo más explícito posible:`)">Modificación de Datos Generales</button>
+
+      <button onclick="selectQflow(`CAMBIO DE DE SEGMENTACION\n\nNombre del cliente completo: \n\nNúmero de cédula: \n\nNúmero de teléfono: \n\nId del Cliente: \n\nCódigo de Cliente: \n\nSegmentación en CRM: \n\nSegmentación correcta: \n\nDetalle del caso:`)">Cambio de Segmentación</button>
+
+      <button onclick="selectQflow(`LIBERACION DE SERIES\n\n* Nombre del cliente:\n\n* Número de identificación:\n\n* Número de IMEI y/o SIM:\n\n* Marca y modelo: HALF SIM TRIPLE CORTE (D)\n\n* Numero de orden donde se reservó la serie:`)">Liberación de Series</button>
+
+      <button onclick="selectQflow(`LIBERACION DE NUMERO\n\n* Nombre del cliente:\n\n* Número de identificación:\n\n* Número de Teléfono a liberar:\n\n* Marca y modelo: HALF SIM TRIPLE CORTE (D)\n\n* Numero de orden donde se reservó la serie:\n\nNOTA: SU APOYO CON LA LIBERACION DEL NUMERO XX YA QUE LA VENTA DIO ERROR, NUMERO NO APARECE EN PANTALLA UNICA, PARA PODER PROCEDER COMO VENTA NUEVA`)">Liberación de Número</button>
+
+      <button onclick="selectQflow(`ERROR DE APROVISIONAMIENTO\n\nNombre y Apellidos:  \n\nNumero de telefono:  \n\nNúmero de cédula:  \n\nID. Cliente:  \n\nOrden CRM  \n\nOrden EOM: N/A\n\nVersion CRM: \n\nError: ERROR DE APROVISIONAMIENTO EN PTO.2 \n\nDetalle: FAVOR DAR FLUJO ORDEN PARA TERMINAR EL APROVISIONAMIENTO // NO CANCELAR`)">Error de Aprovisionamiento</button>
+
+      <button onclick="selectQflow(`REACTIVACION DE NUMERO PREPAGO\n\nNumero a Reactivar: \n\nNumero Activado: \n\nNumero de SIM(Activado): \n\nNumero de Orden (Donde se desactivo el numero):`)">Reactivación de Número Prepago</button>
+
+      <button onclick="selectQflow(`ERROR DE APROVISIONAMIENTO PCRF-HLR\n\nNombre y Apellidos:   \n\nNumero de telefono:  \n\nNúmero de cédula:  \n\nID. Cliente:  \n\nOrden CRM  \n\nOrden EOM: N/A\n\nVersion CRM: 9.0\n\nError: NO LEVANTA SEÑAL (SIN DATOS - LLAMADAS - VOZ)\n\nDetalle: CLIENTE MOLESTO YA QUE LINEA CLARO NO FUNCIONA // FAVOR PROCEDER CON RESET`)">Error Aprovisionamiento PCRF-HLR</button>
+
+      <button onclick="selectQflow(`ERROR DE PORTABILIDAD - APROVISIONAMIENTO DUAL WF\n\nNombre:\n\nApellido 1:\n\nApellido 2:\n\nTipo de documento: \n\nNúmero de documento:\n\nContrato:\n\nNúmero a portar:\n\nNúmero temporal:\n\nNIP:\nOperador donante:\n\nComentario Adicional:`)">Error de Portabilidad - Dual WF</button>
+
+      <button onclick="selectQflow(`ERROR EN DESCUENTO DE PORTABILIDAD\n\nNombre y Apellidos:  \n\nNúmero de cédula:  \n\nID. Cliente:  \n\nContrato Tecnico: \n\nOrden CRM: \n\nDescuento Incorrecto: \n\nDescuento Correcto: \n\nError: SE CARGO DE FORMA ERRONEA LA PROMOCION PORTABILIDAD_DESCUENTOS\n\nDetalle: VENTA ESTA DENTRO DEL PARAMETRO DE LOS PRIMEROS 5 DIAS PARA EL CAMBIO DE PROMOCIONES`)">Error en Descuento de Portabilidad</button>
+
+      <button onclick="selectQflow(`INCONVENIENTE EN FINANCIAMIENTO\n\nNombre de plan financiado:\n\nNombre del cliente:\n\nMonto financiado total ¢:\n\nPlazo:\n\nNo. Cédula:\n\nNo. Contrato:\n\nNo. Teléfono:\n\nFecha del contrato:\n\nMonto Cuota Financiamiento (mensual:\n\nNumero de financiamiento:\n\nTipo Factura: ODA o Manual (indicar consecutivo para ambos casos)\n\nAdjuntar factura del terminal y cédula del cliente escaneada vigente y legible`)">Inconveniente en Financiamiento</button>
+
+      <button onclick="selectQflow(`INCONVENIENTE CON ODA\n\n• Proceso que están realizando: \n\n• Código de la agencia: \n\n• Imagen de error:`)">Inconveniente con ODA</button>
+
+      <button onclick="selectQflow(`ANULAR FACTURA ODA\n\n• Numero de Contrato: \n\n• Número de Cédula: \n\n• Nombre del cliente: \n\n• Número Telefónico: \n\n• Número de SIM: N/A\n\n• Número de IMEI: N/A\n\n• Número de Factura: \n\n• Motivo de Anulación:`)">Anular Factura ODA</button>
+
+      <button onclick="selectQflow(`ORDEN NO CAE A ETA\n\n• Numero Orden ETA: N/A\n\n• Nombre del cliente: \n\n• Numero de cedula: \n\n• Numero de orden venta: \n\n• ID Cliente: \n\n• COD. CLIENTE: \n\n• SERIE ONT: N/A\n\n• PLAN CONTRATADO: \n\n• CANAL DE VENTA: VENTA TIENDA // CALL CENTER\n\n• Estado CRM: EN APROVISIONAMIENTO`)">Orden no cae a ETA</button>
+
+      <button onclick="selectQflow(`CAMBIO DE PLAN\n\n• Cliente: \n\n• Cedula: \n\n• Solicitud: Cambio de plan\n\n• Agente/CAC/TLMK: \n\n• Correo (para respuesta):`)">Cambio de Plan</button>
+
+      <button onclick="selectQflow(`BAJA DE SERVICIOS\n\n• Nombre del cliente: \n\n• Cedula: \n\n• Número a desactivar: \n\n• Número de contrato: \n\n• Motivo de la baja: \n\n• Número de Orden:`)">Baja de Servicios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Contenedor -->
+<div class="content-box">
+  <div class="box">
+    <h3>Q-FLOW Seleccionado</h3>
+    <textarea id="qflow-textarea" placeholder="Aquí aparecerá la plantilla Q-FLOW seleccionada..."></textarea>
+    <div class="actions">
+      <button class="copy-btn" onclick="copyQflow()">Copiar</button>
+      <button class="edit-btn" onclick="editQflow()">Editar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleDropdown(id) {
+    document.getElementById(id).parentElement.classList.toggle('show');
+}
+
+function selectQflow(content) {
+    document.getElementById('qflow-textarea').value = content;
+}
+
+function copyQflow() {
+    let textarea = document.getElementById('qflow-textarea');
+    textarea.select();
+    navigator.clipboard.writeText(textarea.value);
+    alert('Q-FLOW copiado al portapapeles');
+}
+
+function editQflow() {
+    document.getElementById('qflow-textarea').focus();
+}
+
+// Cerrar dropdown al hacer clic fuera
+window.onclick = function(event) {
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dd => {
+        if (!dd.contains(event.target)) {
+            dd.classList.remove('show');
+        }
+    });
+}
+</script>
+
+</body>
+</html>

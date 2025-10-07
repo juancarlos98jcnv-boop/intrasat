@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portanode - Rechazos y Mensajes</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0055a5;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: white;
+      color: #0055a5;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .back-button:hover {
+      background-color: #e4e9f0;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #0055a5;
+      font-size: 1rem;
+    }
+
+    .card p {
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+    }
+
+    h2.section-title {
+      text-align: center;
+      color: #333;
+      margin-top: 30px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    PORTANODE - Rechazos y Mensajes
+    <br>
+    <a href="index.html" class="back-button">← Volver a la página principal</a>
+  </header>
+
+  <!-- Rechazos Donante -->
+  <h2 class="section-title">Rechazos por Operador Donante</h2>
+  <div class="container">
+    <div class="card"><h3>REC01OPRD01</h3><p>Los datos del titular incluidos en el sistema del operador donante no coinciden con los datos indicados en la solicitud de portabilidad enviada por el receptor.</p></div>
+    <div class="card"><h3>REC01OPRD05</h3><p>Línea móvil con subsidio en terminal vigente.</p></div>
+    <div class="card"><h3>REC01OPRD03</h3><p>Número no está activo en el donante.</p></div>
+  </div>
+
+  <!-- Rechazos ERPN -->
+  <h2 class="section-title">Rechazos por ERPN</h2>
+  <div class="container">
+    <div class="card"><h3>RECPN01002</h3><p>El número se encuentra en trámite de portabilidad.</p></div>
+    <div class="card"><h3>RECPN01003</h3><p>El número no tiene asociado un PIN vigente en la ERPN.</p></div>
+    <div class="card"><h3>REC01ERPN04</h3><p>El número Nip no vigente.</p></div>
+    <div class="card"><h3>REC01ERPN05</h3><p>El NIP indicado en la solicitud de portabilidad no está asociado al número y operador receptor.</p></div>
+    <div class="card"><h3>REC01ERPN09</h3><p>Tipo de documento erróneo para tipo de usuario.</p></div>
+    <div class="card"><h3>REC01ERPN12</h3><p>Los datos del titular no coinciden con los datos registrados en la base de datos de prepago de SUTEL.</p></div>
+    <div class="card"><h3>REC01ERPN14</h3><p>El número de documento no tiene un formato válido.</p></div>
+    <div class="card"><h3>REC01ERPN15</h3><p>El nombre no tiene un formato válido.</p></div>
+    <div class="card"><h3>REC01ERPN16</h3><p>El primer apellido no tiene un formato válido.</p></div>
+    <div class="card"><h3>REC01ERPN17</h3><p>El usuario se encuentra en estado fallecido de acuerdo a los datos del TSE.</p></div>
+    <div class="card"><h3>REC01ERPN18</h3><p>El usuario es menor de 12 años de acuerdo a los datos del TSE.</p></div>
+    <div class="card"><h3>REC01ERPN19</h3><p>El número de cédula no existe en el TSE.</p></div>
+    <div class="card"><h3>REC01ERPN20</h3><p>El nombre del usuario no ha superado el porcentaje de coincidencia contra los datos del TSE.</p></div>
+    <div class="card"><h3>REC01ERPN21</h3><p>El primer apellido del usuario no ha superado el porcentaje de coincidencia contra los datos del TSE.</p></div>
+  </div>
+
+  <!-- Descripción mensajes -->
+  <h2 class="section-title">Descripción Mensajes Portanode</h2>
+  <div class="container">
+    <div class="card"><h3>1001</h3><p>Solicitud de portabilidad. (Solicitud enviada por el Receptor Port In)</p></div>
+    <div class="card"><h3>1002</h3><p>Solicitud de portabilidad validada. (Solicitud "OK" de Port In - 1er ventana de cambio)</p></div>
+    <div class="card"><h3>1003</h3><p>Réplica de solicitud de portabilidad al donante. (Solicitud Port Out)</p></div>
+    <div class="card"><h3>1004</h3><p>Respuesta del donante a la solicitud de portabilidad. (Respuesta del Port Out)</p></div>
+    <div class="card"><h3>1005</h3><p>Portabilidad lista para ser programada. (Respuesta "OK" del Operador Donante)</p></div>
+    <div class="card"><h3>1006</h3><p>Programación de ventana de cambio. (Programación de 2da ventana de cambio para Port In)</p></div>
+    <div class="card"><h3>1007</h3><p>Confirmación de ventana de cambio. (En espera de la próxima ventana 3:00am para hacer el cambio de Operador)</p></div>
+  </div>
+
+  <!-- Rechazos RECPNFT -->
+  <h2 class="section-title">Rechazos RECPNFT</h2>
+  <div class="container">
+    <div class="card"><h3>RECPNFT017</h3><p>No existe el distrito.</p></div>
+  </div>
+
+</body>
+</html>
